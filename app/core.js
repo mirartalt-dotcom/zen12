@@ -2,6 +2,8 @@
 'use strict';
 var $=function(s){return document.querySelector(s);};
 var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+/* цель в Яндекс.Метрику; молча пропускается, если счётчик не загрузился (блокировщик и т.п.) */
+window.DZEN_GOAL=function(g){try{if(window.ym)window.ym(111890025,'reachGoal',g);}catch(e){}};
 function todayStr(d){d=d||new Date();var m=d.getMonth()+1,day=d.getDate();
   return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(day<10?'0':'')+day;}
 function addDays(str,n){var p=str.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);d.setDate(d.getDate()+n);return todayStr(d);}

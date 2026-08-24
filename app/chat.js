@@ -86,6 +86,8 @@ function handleText(text){
     pending=h; /* не понял — остаёмся в вопросе, но ответим по-человечески */}
   botTalk(text);}
 function botTalk(text){typing(true);
+  /* цель Метрики: первое живое сообщение банке после диагноза */
+  if(S.quiz&&!window._gChat){window._gChat=1;DZEN_GOAL('chat_msg');}
   chatAnswer(text,function(ans,closing){typing(false);el(ans,'msg bot');
     if(closing){closeTalk();return;}
     if(pending===null&&S.quiz)offerMain();});}
@@ -130,6 +132,8 @@ function choiceQ(cfg){
     armChoice(cfg);});}
 /* react может быть функцией — тогда реакция подстраивается под предыдущие ответы */
 function takeOpt(cfg,o){clearChips();o.apply();
+  /* цель Метрики: человек втянулся — ответил хотя бы на один вопрос квиза */
+  if(!window._gQuiz){window._gQuiz=1;DZEN_GOAL('quiz_engaged');}
   botMsg(typeof o.react==='function'?o.react():o.react,cfg.next);}
 function armChoice(cfg){
   window.DZEN_CURQ=cfg.q;
@@ -262,6 +266,7 @@ function askStress(){
      react:'Не смотришь — и правильно делаешь. Записываю почти штиль.'}]});}
 function onbDone(){
   window.DZEN_CURQ=null;
+  DZEN_GOAL('quiz_done');
   /* банка УГАДЫВАЕТ заряд по косвенным ответам — прямого вопроса про энергию больше нет */
   var dopV={coffee:55,sugar:25,energy:30,will:70,none:80}[onbAns.doping];if(dopV==null)dopV=50;
   var crV={morning:25,afternoon:45,evening:65,fog:15,never:85}[onbAns.crash];if(crV==null)crV=45;
@@ -312,12 +317,13 @@ function showTypeCard(typ){
   var pre=new Image();pre.src=A+'img/'+(TYPE_IMG[typ.id]||'frame_achieve')+'.jpg';
   var shown=false;
   function show(){if(shown)return;shown=true;
+    DZEN_GOAL('type_shown');
     var d=document.createElement('div');d.className='msg bot';
     var img=new Image();img.className='msg-img';img.src=cv.toDataURL('image/jpeg',.92);
     d.appendChild(img);SCROLL.appendChild(d);down();
     /* клик по кнопке обязан снимать pending — иначе он перехватит первое сообщение в свободном чате */
-    chips([{t:'📤 Поделиться',fn:function(){pending=null;shareCard(cv,'Мой типаж: '+typ.emoji+' '+typ.name+'. Индекс ресурса '+S.quiz.index+' из 100. Замерь свой:');afterTypeCard();}},
-           {t:'💾 Скачать',fn:function(){pending=null;saveCard(cv);afterTypeCard();}},
+    chips([{t:'📤 Поделиться',fn:function(){pending=null;DZEN_GOAL('poster_share');shareCard(cv,'Мой типаж: '+typ.emoji+' '+typ.name+'. Индекс ресурса '+S.quiz.index+' из 100. Замерь свой:');afterTypeCard();}},
+           {t:'💾 Скачать',fn:function(){pending=null;DZEN_GOAL('poster_save');saveCard(cv);afterTypeCard();}},
            {t:'Дальше',fn:function(){pending=null;afterTypeCard();}}]);
     expect(function(text){afterTypeCard();return true;});}
   var started=false;
