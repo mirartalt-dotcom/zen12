@@ -1,0 +1,16 @@
+{
+  "name": "ZEN CHAT — чат с банкой",
+  "short_name": "DZEN Чат",
+  "start_url": "/zen-talk/",
+  "display": "standalone",
+  "background_color": "#F7F3EA",
+  "theme_color": "#F7F3EA",
+  "icons": [
+    {
+      "src": "/zen-talk-assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "scope": "/zen-talk/"
+}
