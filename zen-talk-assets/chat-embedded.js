@@ -9,7 +9,7 @@ document.getElementById('app').innerHTML=
 '<div class="chat-app">'+
 ' <div class="chat-head">'+
 '  <img class="chat-ava" src="'+A+'mascot.jpg" alt="">'+
-'  <div><div class="chat-head-name">Калькулятор DZEN</div><div class="chat-head-st" id="head-st">Твой уровень энергии</div></div>'+
+'  <div><div class="chat-head-name">Калькулятор DZEN</div><div class="chat-head-st" id="head-st"><a href="../privacy/#calculator" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Как хранятся ответы</a></div></div>'+
 '  <div class="chat-head-btns">'+
 '   <button class="chip-ic" id="hb-again" aria-label="Замерить заново" title="Замерить заново"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10a8 8 0 1 1 1.3 7M4 4v6h6"/></svg></button>'+
 '  </div></div>'+

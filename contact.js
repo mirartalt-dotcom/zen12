@@ -5,7 +5,7 @@
  for(const trigger of document.querySelectorAll('[aria-controls="letter"]')){
   trigger.addEventListener('click',()=>{
    const {address:to,subject}=trigger.dataset;
-   panel.querySelector('h2').textContent=trigger.textContent;
+   panel.querySelector('h2').textContent=trigger.dataset.heading||trigger.textContent;
    address.textContent=to;
    panel.querySelector('#mail-subject').textContent=subject;
    note.textContent='';
