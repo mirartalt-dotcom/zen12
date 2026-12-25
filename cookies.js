@@ -44,14 +44,11 @@
   function start() {
     const banner = document.createElement('section');
     banner.id = 'cookie-notice';
-    banner.setAttribute('aria-labelledby', 'cookie-heading');
+    banner.setAttribute('aria-label', 'Файлы cookie и данные сайта');
     banner.setAttribute('aria-describedby', 'cookie-info');
     banner.hidden = true;
     banner.innerHTML = `
-      <div class="cookie-text">
-        <div class="cookie-title"><h2 id="cookie-heading">Файлы cookie</h2><a href="${policy.href}">Подробнее</a></div>
-        <p id="cookie-info">Сохранять ответы и результат калькулятора на этом устройстве?</p>
-      </div>
+      <p id="cookie-info">Сохранять ответы и результат калькулятора? <a href="${policy.href}">О cookie</a></p>
       <div class="cookie-buttons">
         <button type="button" data-cookie="deny">Отклонить</button>
         <button type="button" data-cookie="allow">Принять</button>
