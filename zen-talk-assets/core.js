@@ -41,11 +41,16 @@ function habit(id){for(var i=0;i<HABITS.length;i++)if(HABITS[i].id===id)return H
 
 /* состояние (общее для всех версий на этом домене) */
 var KEY=window.DZEN_KEY||'dzen10';
+// Keep the standalone /zen-talk/ store separate from the embedded calculator.
+function calcStorage(){
+  if(KEY==='dzen.embedded.calc') return window.DzenPreferences;
+  return {get:function(k){return localStorage.getItem(k);},set:function(k,v){localStorage.setItem(k,v);}};
+}
 var S=loadState();
-function loadState(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return s;}catch(e){}
+function loadState(){try{var s=JSON.parse(calcStorage().get(KEY));if(s&&s.v===1)return s;}catch(e){}
   return {v:1,quiz:null,habits:[],days:{},streak:0,best:0,lastCheck:null,freezes:{},achv:{},remind:'21:30',demo:false};}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-try{localStorage.setItem('dzen10.variant',location.pathname);}catch(e){}
+function save(){try{calcStorage().set(KEY,JSON.stringify(S));}catch(e){}}
+try{calcStorage().set(KEY==='dzen.embedded.calc'?'dzen.embedded.variant':'dzen10.variant',location.pathname);}catch(e){}
 
 /* индекс */
 function factors(a){return [

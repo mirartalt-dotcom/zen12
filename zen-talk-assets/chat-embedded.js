@@ -544,10 +544,10 @@ $('#inp').addEventListener('keydown',function(e){if(e.key==='Enter')$('#send').c
       if(n)el(n,'msg bot');
     });
   if(!R)return;mic.hidden=false;
-  try{if(!localStorage.getItem('dzen10.micseen'))mic.classList.add('attract');}catch(e){}
+  try{if(!window.DzenPreferences.get('dzen.embedded.micseen'))mic.classList.add('attract');}catch(e){}
   mic.addEventListener('click',function(){ac();
     mic.classList.remove('attract');
-    try{localStorage.setItem('dzen10.micseen','1');}catch(e){}
+    try{window.DzenPreferences.set('dzen.embedded.micseen','1');}catch(e){}
     R.toggle();});})();
 
 greet();
