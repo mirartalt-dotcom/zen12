@@ -278,11 +278,7 @@ button.contact-link{padding:.4em 0;text-decoration-thickness:1px}
 #letter button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;font-size:16px}
 #letter form{margin:-6px -10px 0 0}
 #letter button:hover{background:#4d10240d}
-.to-row,.subject-row{display:grid;align-items:center;grid-template-columns:3.3em minmax(0,1fr) auto;min-height:50px;border-bottom:1px solid #390d1926}
-.to-row>span,.subject-row>span:first-child{font-size:14px;color:#76535c}
-#to-address{font-weight:600;user-select:all;overflow-wrap:anywhere}
-#copy-to{margin-right:-9px}
-#copy-note{font-size:13px;color:#733145;min-height:30px;padding-top:4px}
+#native-link{display:block;width:fit-content;margin:10px auto 0;padding:9px 0;text-align:center;font-size:14px;line-height:1.4;text-decoration:underline;text-underline-offset:.23em}
 .letter-options{display:grid;grid-template-columns:1.22fr 1fr;gap:10px}
 .letter-options a{display:grid;place-items:center;min-height:50px;border-radius:40px;border:1px solid #50112a55;font-weight:570}
 #letter{max-height:92vh;max-height:92dvh;overflow-y:auto}
@@ -296,7 +292,7 @@ button.contact-link{padding:.4em 0;text-decoration-thickness:1px}
 .channel-arrow,.channel-chevron{width:19px;height:19px;margin-left:auto}
 .channel-arrow{transform:rotate(-45deg)}
 .mail-choice[open] .channel-chevron{transform:rotate(180deg)}
-.mail-choice[open] summary{margin-bottom:7px}
+.mail-choice[open] summary{margin-bottom:12px;background:#48091b0d}
 .mail-choice summary:hover,.letter-options a:hover{background:#48091b0d}
 @media(max-width:365px){.letter-tg,.mail-choice summary{font-size:15px;gap:8px;padding:0 14px;min-height:48px}}
 @media(max-height:600px){#letter #native-link{margin-top:4px}#letter .letter-policy{margin-top:6px}}
@@ -304,13 +300,8 @@ button.contact-link{padding:.4em 0;text-decoration-thickness:1px}
  #letter{padding:22px 19px;font-size:clamp(14px,3.85vw,16px)}
  #letter h2{margin:4px 22px 16px 0}
  #letter form{margin-top:-5px}
- .to-row,.subject-row{grid-template-columns:3em minmax(0,1fr) auto}
 }
 @media(max-width:365px){
- .to-row{grid-template-columns:minmax(0,1fr) 44px;padding:7px 0}
- .to-row>span{grid-column:1}.to-row strong{grid-column:1}
- #copy-to{grid-column:2;grid-row:1/3}
- .subject-row{grid-template-columns:3.5em minmax(0,1fr)}
  .letter-options{gap:7px}
 }
 
@@ -400,7 +391,7 @@ footer .footer-links{display:grid;grid-template-columns:auto minmax(0,1fr);gap:c
 .footer-links div{display:grid;gap:5px;justify-items:start}
 .footer-links a{display:block;padding-block:7px;text-wrap:balance;transition:color .2s}
 .footer-links a:hover,.footer-links a:focus-visible{color:#ffcec0;opacity:1;text-decoration:underline;text-underline-offset:.24em}
-#letter .letter-policy{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;display:block;width:fit-content;margin:12px auto 0;font-size:13px;line-height:1.6;text-align:center}
+#letter .letter-policy{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;display:block;width:fit-content;margin:3px auto 0;font-size:13px;line-height:1.6;text-align:center;color:#76535c}
 @media(max-width:1020px){
   footer.footer{grid-template-columns:1fr 1fr;gap:6vw}
   footer .footer-links{grid-template-columns:1fr;gap:0}
