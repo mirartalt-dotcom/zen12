@@ -286,17 +286,20 @@ button.contact-link{padding:.4em 0;text-decoration-thickness:1px}
 .letter-options{display:grid;grid-template-columns:1.22fr 1fr;gap:10px}
 .letter-options a{display:grid;place-items:center;min-height:50px;border-radius:40px;border:1px solid #50112a55;font-weight:570}
 #letter{max-height:92vh;max-height:92dvh;overflow-y:auto}
-.letter-tg,.footer-tg{display:flex;align-items:center;gap:9px;font-weight:540;letter-spacing:-.02em}
-.letter-tg{background:#48091b;color:var(--paper);justify-content:center;min-height:50px;border-radius:40px;font-size:16px}
+.letter-tg,.mail-choice summary{display:flex;align-items:center;gap:12px;padding:0 20px;min-height:54px;border-radius:28px;font-size:16px;font-weight:540;letter-spacing:-.02em;cursor:pointer}
+.letter-tg{background:#48091b;color:var(--paper);clear:both}
 .letter-tg:hover{background:#701633}
-.mail-divider{display:flex;align-items:center;gap:12px;color:#76535c;font-size:14px;margin:18px 0 4px}
-.mail-divider:before,.mail-divider:after{content:"";height:1px;background:#390d1926;flex:1}
-.letter-options a:hover{background:#48091b0d}
-.footer-tg{width:fit-content;max-width:100%;min-height:44px;color:#ffcec0;font-size:clamp(16px,1.22vw,20px)}
-.footer-tg span{font-size:.85em;font-weight:420;color:#dbbfb9;letter-spacing:0}
-.footer-tg:hover,.footer-tg:focus-visible{text-decoration:underline;text-underline-offset:.24em}
-@media(max-height:600px){.mail-divider{margin:12px 0 0}#letter #native-link{margin-top:4px}#letter .letter-policy{margin-top:6px}}
-#native-link{display:block;margin:15px auto -8px;padding:10px 0;width:fit-content;text-align:center;font-size:14px;text-decoration:underline;text-underline-offset:.23em}
+.mail-choice{margin-top:10px}
+.mail-choice summary{list-style:none;border:1px solid #50112a55}
+.mail-choice summary::-webkit-details-marker{display:none}
+.mail-choice summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.channel-arrow,.channel-chevron{width:19px;height:19px;margin-left:auto}
+.channel-arrow{transform:rotate(-45deg)}
+.mail-choice[open] .channel-chevron{transform:rotate(180deg)}
+.mail-choice[open] summary{margin-bottom:7px}
+.mail-choice summary:hover,.letter-options a:hover{background:#48091b0d}
+@media(max-width:365px){.letter-tg,.mail-choice summary{font-size:15px;gap:8px;padding:0 14px;min-height:48px}}
+@media(max-height:600px){#letter #native-link{margin-top:4px}#letter .letter-policy{margin-top:6px}}
 @media(max-width:460px){
  #letter{padding:22px 19px;font-size:clamp(14px,3.85vw,16px)}
  #letter h2{margin:4px 22px 16px 0}

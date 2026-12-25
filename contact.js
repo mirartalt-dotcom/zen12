@@ -13,7 +13,9 @@
    panel.querySelector('#yandex-link').href='https://mail.yandex.ru/compose?to='+dest+'&subject='+title;
    panel.querySelector('#gmail-link').href='https://mail.google.com/mail/?view=cm&fs=1&to='+dest+'&su='+title;
    panel.querySelector('#native-link').href='mailto:'+to+'?subject='+title;
+   panel.querySelector('.mail-choice').open=false;
    panel.showModal();
+   panel.scrollTop=0;
   });
  }
  panel.querySelector('#copy-to').onclick=async()=>{
